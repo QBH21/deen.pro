@@ -1,0 +1,443 @@
+/* ============================================================
+   DEEN PRO — Shared "Signature Sand" theme
+   Warm terracotta / burnt-orange accents on a beige-cream base.
+   Used identically across index / sunnah-pro / quran-pro.
+   No JS: animations are pure CSS (load stagger + scroll-driven).
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Surfaces */
+  --bg:          #f2ede4;  /* warm cream base            */
+  --bg-alt:      #ece4d7;  /* alternating section band   */
+  --surface:     #eae1d4;  /* cards / rows               */
+  --surface-2:   #e3d9c9;  /* nested chips / pills       */
+
+  /* Accent (terracotta / burnt orange) */
+  --accent:      #c15f3c;
+  --accent-dark: #a54c2d;
+  --accent-soft: rgba(193, 95, 60, 0.12);
+
+  /* Ink */
+  --text:        #2b2620;  /* deep brown-charcoal        */
+  --text-muted:  #6d6558;  /* warm muted grey-brown      */
+
+  /* Lines & depth */
+  --border:      #dccfbe;
+  --shadow-sm:   0 1px 2px rgba(75, 55, 35, 0.06);
+  --shadow-md:   0 8px 24px rgba(75, 55, 35, 0.09);
+  --shadow-lg:   0 18px 48px rgba(75, 55, 35, 0.13);
+
+  /* Shape & rhythm */
+  --radius-sm:   10px;
+  --radius:      18px;
+  --radius-lg:   26px;
+  --maxw:        1080px;
+
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto,
+          Helvetica, Arial, system-ui, sans-serif;
+}
+
+/* ---------- 2. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+
+/* ---------- 3. Subtle geometric backdrop ---------- */
+/* Faint offset dot-grid — the only "pattern" accent, kept minimal. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(165, 76, 45, 0.05) 1.4px, transparent 1.4px);
+  background-size: 30px 30px;
+  background-position: -8px -8px;
+}
+
+/* ---------- 4. Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* padding-block only — keep the horizontal gutters from .container intact
+   (a `padding` shorthand here would override them and break mobile side spacing). */
+.section { padding-block: 68px; }
+.section--band { background: var(--bg-alt); }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.section-title { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; }
+.section-lead {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 46ch;
+  margin: 14px 0 0;
+}
+
+/* ---------- 5. Header / nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(242, 237, 228, 0.82);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Wordmark: rounded terracotta tile + "Deen Pro" */
+.wordmark { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+.brand-mark {
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(150deg, var(--accent), var(--accent-dark));
+  display: grid; place-items: center;
+  color: #fff8f1;
+  box-shadow: var(--shadow-sm);
+  flex: none;
+}
+.brand-mark svg { width: 21px; height: 21px; }
+.wordmark .name { font-size: 1.24rem; letter-spacing: -0.02em; }
+.wordmark .name span { color: var(--accent); }
+
+.nav-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.nav-link:hover { color: var(--text); background: var(--surface); }
+
+/* ---------- 6. Buttons & badges ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 13px 22px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.btn-primary { background: var(--accent); color: #fff8f1; box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: var(--surface); transform: translateY(-2px); }
+
+/* App-store style download badges */
+.store-badges { display: flex; flex-wrap: wrap; gap: 14px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px 11px 16px;
+  background: var(--text);
+  color: #f3ede3;
+  border-radius: 14px;
+  min-width: 190px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.badge:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.badge svg { width: 26px; height: 26px; flex: none; }
+.badge .badge-txt { display: flex; flex-direction: column; line-height: 1.1; }
+.badge .badge-txt small { font-size: 0.66rem; opacity: 0.8; letter-spacing: 0.02em; }
+.badge .badge-txt strong { font-size: 1.06rem; font-weight: 700; }
+
+/* ---------- 7. Hero ---------- */
+.hero { padding-block: 76px 60px; text-align: center; }
+.hero-icon {
+  width: 92px; height: 92px;
+  margin: 0 auto 26px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--accent), var(--accent-dark));
+  display: grid; place-items: center;
+  color: #fff8f1;
+  box-shadow: var(--shadow-md);
+}
+.hero-icon svg { width: 50px; height: 50px; }
+.hero h1 {
+  font-size: clamp(2.3rem, 7vw, 3.9rem);
+  font-weight: 800;
+}
+.hero h1 span { color: var(--accent); }
+.hero .tagline {
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+  font-weight: 600;
+  color: var(--text);
+  margin: 16px 0 0;
+}
+.hero .subtext {
+  color: var(--text-muted);
+  font-size: 1.06rem;
+  max-width: 52ch;
+  margin: 16px auto 0;
+}
+.hero .hero-cta { margin-top: 32px; display: flex; justify-content: center; }
+
+/* Hub hero uses the full Deen Pro brand logo in place of the icon + text.
+   deen-pro-logo.png has the site background (#f2ede4) baked into what was the
+   logo's white box, so it sits seamlessly on the theme — no blend tricks needed.
+   Negative margins trim the logo's built-in whitespace so the tagline sits close. */
+.hero--logo { padding-top: 64px; }
+.hero-logo {
+  width: clamp(240px, 54vw, 430px);
+  /* top: nudge the logo down slightly; bottom: pull the tagline up into the
+     logo's built-in whitespace so logo + text sit closer together. */
+  margin: -12px auto -74px;
+  line-height: 0;
+}
+.hero-logo img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .hero--logo { padding-top: 38px; }
+  .hero-logo { width: clamp(210px, 70vw, 320px); }
+}
+
+/* ---------- 8. Hub — app list rows ---------- */
+.app-list { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+a.app-row:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: #cbb7a0;
+}
+
+.app-icon {
+  width: 62px; height: 62px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, var(--accent), var(--accent-dark));
+  display: grid; place-items: center;
+  color: #fff8f1;
+  flex: none;
+  box-shadow: var(--shadow-sm);
+}
+.app-icon svg { width: 32px; height: 32px; }
+
+.app-info { flex: 1 1 auto; min-width: 0; }
+.app-info h3 { font-size: 1.32rem; font-weight: 800; }
+.app-info p { margin: 5px 0 0; color: var(--text-muted); font-size: 0.99rem; }
+
+.app-cta {
+  flex: none;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.app-cta svg { width: 18px; height: 18px; transition: transform 0.18s ease; }
+a.app-row:hover .app-cta svg { transform: translateX(4px); }
+
+/* "Coming soon" variant — not clickable, clearly in development */
+.app-row--soon { opacity: 0.9; border-style: dashed; background: transparent; }
+.app-row--soon .app-icon { background: var(--surface-2); color: var(--accent-dark); box-shadow: none; }
+.pill-soon {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid rgba(165, 76, 45, 0.25);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- 9. Landing — feature grid ---------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.feature-card .f-icon {
+  width: 48px; height: 48px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  display: grid; place-items: center;
+  margin-bottom: 16px;
+}
+.feature-card .f-icon svg { width: 25px; height: 25px; }
+.feature-card h3 { font-size: 1.14rem; font-weight: 700; }
+.feature-card p { margin: 8px 0 0; color: var(--text-muted); font-size: 0.97rem; }
+
+/* Grading chips row (authenticity) */
+.grade-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.grade {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.grade.sahih { color: #3f6b43; }
+.grade.hasan { color: var(--accent-dark); }
+.grade.daif  { color: #8a6d3b; }
+
+/* ---------- 10. Download CTA band ---------- */
+.download-cta { text-align: center; }
+.download-cta .store-badges { justify-content: center; margin-top: 28px; }
+.download-cta .free-note {
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 40px 0;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.footer-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.05rem; }
+.footer-links { display: flex; align-items: center; gap: 22px; }
+.footer-links a {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: color 0.18s ease;
+}
+.footer-links a:hover { color: var(--accent); }
+.footer-links svg { width: 18px; height: 18px; }
+.copyright { color: var(--text-muted); font-size: 0.88rem; }
+
+/* ---------- 12. Back-to-hub link ---------- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: color 0.18s ease, gap 0.18s ease;
+}
+.back-link:hover { color: var(--accent); gap: 12px; }
+.back-link svg { width: 17px; height: 17px; }
+
+/* ============================================================
+   13. Animations — pure CSS, no JS.
+   (a) Load stagger: everything fades/slides up on first paint.
+   (b) Scroll reveal: native scroll-driven timeline where supported.
+   Both are disabled under prefers-reduced-motion.
+   ============================================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* (a) On-load stagger for above-the-fold content */
+  .animate {
+    opacity: 0;
+    animation: fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* (b) Progressive enhancement: reveal on scroll where supported.
+        Guarded by @supports so unsupported browsers keep content visible. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      opacity: 0;
+      animation: fade-up 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+}
+
+/* ---------- 14. Responsive ---------- */
+@media (max-width: 640px) {
+  .section { padding-block: 52px; }
+  .hero { padding-block: 56px 44px; }
+  .app-row { padding: 18px; gap: 15px; }
+  .app-icon { width: 54px; height: 54px; }
+  .app-icon svg { width: 28px; height: 28px; }
+  .app-info h3 { font-size: 1.16rem; }
+  .app-cta span { display: none; }        /* keep just the arrow on mobile */
+  .nav-link.hide-sm { display: none; }
+  /* Keep the two download badges side by side on phones (compact, equal width). */
+  .store-badges { gap: 10px; flex-wrap: nowrap; }
+  .badge { flex: 1 1 0; min-width: 0; padding: 10px 12px; gap: 9px; }
+  .badge svg { width: 22px; height: 22px; }
+  .badge .badge-txt { overflow: hidden; }
+  .badge .badge-txt small { font-size: 0.6rem; white-space: nowrap; }
+  .badge .badge-txt strong { font-size: 0.92rem; white-space: nowrap; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}

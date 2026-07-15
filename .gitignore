@@ -1,0 +1,5 @@
+# macOS / editor cruft
+.DS_Store
+
+# Local notes (not part of the site)
+claude.md

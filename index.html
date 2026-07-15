@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deen Pro — A suite of Islamic apps</title>
+  <meta name="description" content="Deen Pro is the home for a growing suite of thoughtfully designed Islamic apps — Quran Pro, Sunnah Pro, and more." />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="wordmark" href="index.html" aria-label="Deen Pro home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- crescent-free geometric book mark -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v15" />
+            <path d="M12 5a5 5 0 0 0-5-2H3v14h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4V3h-4a5 5 0 0 0-5 2Z" />
+          </svg>
+        </span>
+        <span class="name">Deen<span> Pro</span></span>
+      </a>
+      <nav>
+        <a class="nav-link" href="#apps">Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO (directory, not a sales page) ============ -->
+    <section class="hero hero--logo container">
+      <!-- Brand logo (deen-pro-logo.png — recolored so its background matches the
+           site cream #f2ede4). Replaces the icon tile + text wordmark on the hub. -->
+      <h1 class="hero-logo animate" style="--delay:0.05s">
+        <img src="deen-pro-logo.png" alt="Deen Pro" width="1254" height="1254" decoding="async" />
+      </h1>
+      <p class="tagline animate" style="--delay:0.16s">One home for your everyday deen.</p>
+      <p class="subtext animate" style="--delay:0.24s">
+        A growing suite of thoughtfully crafted Islamic apps — clean, fast, and free.
+        Pick an app below to learn more.
+      </p>
+    </section>
+
+    <!-- ============ APP DIRECTORY ============ -->
+    <!-- Each app is one block. To add an app: copy an <a class="app-row"> block,
+         swap the href, icon SVG, name and description. Use the "--soon" variant
+         (a <div>, not a link) for apps still in development. -->
+    <section id="apps" class="section container">
+      <span class="eyebrow reveal">The apps</span>
+      <h2 class="section-title reveal">Explore the suite</h2>
+
+      <div class="app-list">
+
+        <!-- Quran Pro (live) -->
+        <a class="app-row reveal" href="quran-pro.html">
+          <span class="app-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5V4.5Z" />
+              <path d="M8 7h8M8 11h8M8 15h5" />
+            </svg>
+          </span>
+          <span class="app-info">
+            <h3>Quran Pro</h3>
+            <p>Read, listen and reflect on the Qur'an — beautifully and offline.</p>
+          </span>
+          <span class="app-cta"><span>Open</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- Sunnah Pro (live) -->
+        <a class="app-row reveal" href="sunnah-pro.html">
+          <span class="app-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v15" />
+              <path d="M12 5a5 5 0 0 0-5-2H3v14h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4V3h-4a5 5 0 0 0-5 2Z" />
+            </svg>
+          </span>
+          <span class="app-info">
+            <h3>Sunnah Pro</h3>
+            <p>30+ hadith collections with search, isnad and grading — fully offline.</p>
+          </span>
+          <span class="app-cta"><span>Open</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true" style="width:30px;height:30px;border-radius:9px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+            <path d="M12 5v15" />
+            <path d="M12 5a5 5 0 0 0-5-2H3v14h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4V3h-4a5 5 0 0 0-5 2Z" />
+          </svg>
+        </span>
+        Deen Pro
+      </div>
+      <p class="copyright">© 2026 Deen Pro. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
